@@ -1,0 +1,6 @@
+data/*
+!data/README.md
+output/
+.DS_Store
+.Rhistory
+facsimile/
