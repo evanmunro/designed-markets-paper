@@ -18,7 +18,7 @@ mc_summary(x) = (mean=mean(x), rmse=sqrt(mean(abs2, x)), p5=quantile(x, 0.05), p
 covers(est, half, target) = mean(abs.(est .- target) .< half)
 
 fmt3(x) = @sprintf("%.3f", x)
-fmt_n(n::Int) = replace(string(n), r"(\d)(?=(\d{3})+$)" => s"\1,")
+fmt_n(n::Int) = replace(string(n), r"(\d)(?=(\d{3})+$)" => s"\1{,}")
 
 function auction_tables(draws::DataFrame; dir="exhibits")
     for (dgp, file, label) in (("lognormal", "table1.tex", "Table 1 (tab:sim1): log-normal values"),
